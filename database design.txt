@@ -1,0 +1,109 @@
+Here is a clean and standard **SQL script for full User CRUD** (Create, Read, Update, Delete) that you can use for your Tic-Tac-Toe or any other project.
+
+I’ll include:
+
+* ✔ Create database
+* ✔ Create users table
+* ✔ Insert (Create)
+* ✔ Select (Read)
+* ✔ Update
+* ✔ Delete
+
+You can use this in **MySQL, MariaDB, PostgreSQL** (minor changes may be needed for PostgreSQL).
+
+---
+
+# ✅ **1. Create Database**
+
+```sql
+CREATE DATABASE tic_tac_toe_app;
+USE tic_tac_toe_app;
+```
+
+---
+
+# ✅ **2. Create `users` Table**
+
+This table includes: id, username, email, password, created_at, updated_at.
+
+```sql
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+```
+
+---
+
+# ✅ **3. Create (Insert User)**
+
+```sql
+INSERT INTO users (username, email, password)
+VALUES ('john123', 'john@example.com', 'hashed_password_here');
+```
+
+---
+
+# ✅ **4. Read (Select Users)**
+
+### ⬅ Get all users
+
+```sql
+SELECT * FROM users;
+```
+
+### ⬅ Get single user by ID
+
+```sql
+SELECT * FROM users WHERE id = 1;
+```
+
+### ⬅ Get user by email/username (for login)
+
+```sql
+SELECT * FROM users WHERE email = 'john@example.com';
+```
+
+---
+
+# ✅ **5. Update User**
+
+```sql
+UPDATE users
+SET username = 'john_updated',
+    email = 'john_new@example.com'
+WHERE id = 1;
+```
+
+### Update password
+
+```sql
+UPDATE users
+SET password = 'new_hashed_password'
+WHERE id = 1;
+```
+
+---
+
+# ✅ **6. Delete User**
+
+```sql
+DELETE FROM users WHERE id = 1;
+```
+
+---
+
+# Optional (If you want authentication features)
+
+## 🔐 **7. Check if username/email already exists**
+
+```sql
+SELECT * FROM users WHERE email = 'john@example.com' OR username = 'john123';
+```
+
+
+
